@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills — Snowflake Financial Services HOL</title>
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<nav class="topbar">
+  <div class="topbar-left">
+    <div class="logo-mark">
+      <img src="logo.png" alt="Snowflake">
+    </div>
+    <div class="topbar-title">Snowflake <span>AI</span></div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-tag">Financial Services HOL</div>
+  </div>
+  <div class="topbar-dots">
+    <a href="01-title.html"><span class="dot"></span><span class="dot-label">Welcome</span></a>
+    <a href="02-capabilities.html"><span class="dot"></span><span class="dot-label">Capabilities</span></a>
+    <a href="03-architecture.html"><span class="dot"></span><span class="dot-label">Architecture</span></a>
+    <a href="04-cortex-code.html"><span class="dot"></span><span class="dot-label">Cortex Code</span></a>
+    <a href="05-skills.html"><span class="dot active"></span><span class="dot-label active">Skills</span></a>
+    <a href="06-si-tools.html"><span class="dot"></span><span class="dot-label">SI Tools</span></a>
+  </div>
+</nav>
+
+<!-- ─── SLIDE CONTENT ─── -->
+<div class="slide">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Cortex Code Skills — Reusable AI Workflows</span>
+      <div class="section-line"></div>
+    </div>
+
+    <!-- What Are Skills -->
+    <div class="skills-intro">
+      <h2>What Are Skills?</h2>
+      <p>
+        Skills are <strong>reusable prompt templates</strong> that encode domain knowledge, workflows, and best practices
+        into a format Cortex Code can load on demand. Think of them as <strong>runbooks for AI</strong> — they capture
+        your team's expertise so anyone can execute a workflow consistently.
+      </p>
+    </div>
+
+    <!-- Why Skills Matter -->
+    <div class="compare-section">
+      <div class="compare-header">
+        <h2>Why Skills Matter</h2>
+        <p>Skills replace repetitive ad-hoc prompting with consistent, shareable, version-controlled workflows.</p>
+      </div>
+      <table class="compare-table">
+        <thead>
+          <tr><th>Without Skills</th><th>With Skills</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Re-type the same detailed prompt every session</td>
+            <td>Invoke <code>$skill-name</code> and context loads automatically</td>
+          </tr>
+          <tr>
+            <td>Each person prompts differently, inconsistent results</td>
+            <td>Everyone gets the same high-quality starting point</td>
+          </tr>
+          <tr>
+            <td>New team members don't know what to ask</td>
+            <td>Skills encode institutional knowledge</td>
+          </tr>
+          <tr>
+            <td>High token usage from long ad-hoc prompts</td>
+            <td>Skills loaded only when needed, reducing context waste</td>
+          </tr>
+          <tr>
+            <td>Hard to share workflows across a team</td>
+            <td>Skills live in version control alongside your code</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Two-column: Structure + Locations -->
+    <div class="skills-columns">
+      <!-- Skill File Structure -->
+      <div class="skills-col">
+        <h3>Skill File Structure</h3>
+        <div class="skills-code-block">
+          <pre><code>.cortex/
+  skills/
+    my-skill-name/
+      SKILL.md</code></pre>
+        </div>
+        <div class="skills-code-block">
+          <div class="skills-code-label">SKILL.md Anatomy</div>
+          <pre><code>---
+name: my-skill-name
+description: Brief description
+---
+
+# Skill Title
+
+Instructions for the AI...
+
+## Context
+Background the AI needs.
+
+## Steps
+Walk through the workflow.
+
+## Output Format
+What the result looks like.</code></pre>
+        </div>
+        <div class="skills-rules">
+          <strong>Key Rules</strong>
+          <ol>
+            <li>Frontmatter (<code>---</code> block) with <code>name</code> and <code>description</code> is required</li>
+            <li>Name must match the directory name</li>
+            <li>Write for an AI audience — be explicit about decisions and constraints</li>
+            <li>Include examples of what good output looks like</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Skill Locations + Usage -->
+      <div class="skills-col">
+        <h3>Skill Locations</h3>
+        <p class="skills-col-desc">Skills are searched in this order — project skills override global skills of the same name.</p>
+        <table class="skills-location-table">
+          <thead><tr><th>Location</th><th>Path</th><th>Scope</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Project</strong></td><td><code>.cortex/skills/&lt;name&gt;/SKILL.md</code></td><td>This repo only</td></tr>
+            <tr><td><strong>Global</strong></td><td><code>~/.cortex/skills/&lt;name&gt;/SKILL.md</code></td><td>All projects for this user</td></tr>
+            <tr><td><strong>Bundled</strong></td><td>Shipped with Cortex Code</td><td>All users</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Using Skills</h3>
+        <div class="skills-code-block">
+          <div class="skills-code-label">Invoke a skill</div>
+          <pre><code>$source-historical-data</code></pre>
+        </div>
+        <div class="skills-code-block">
+          <div class="skills-code-label">Discover available skills</div>
+          <pre><code>/skill</code></pre>
+        </div>
+
+        <h3>Design Patterns</h3>
+        <div class="skills-patterns">
+          <div class="skills-pattern">
+            <strong>Generator</strong>
+            <span>Produces a complete artifact (SQL, code, config) based on user inputs</span>
+          </div>
+          <div class="skills-pattern">
+            <strong>Workflow</strong>
+            <span>Walks through a multi-step process, producing artifacts at each step</span>
+          </div>
+          <div class="skills-pattern">
+            <strong>Questionnaire</strong>
+            <span>Collects information through structured questions before producing output</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ─── BOTTOM NAV ─── -->
+<nav class="slide-nav">
+  <a href="04-cortex-code.html"><span class="nav-arrow">&#8592;</span> Previous</a>
+  <span class="slide-counter">5 / 6</span>
+  <a href="06-si-tools.html">Next <span class="nav-arrow">&#8594;</span></a>
+</nav>
+
+<div class="key-hint">Use <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> arrow keys to navigate</div>
+
+<script>
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')  window.location.href = '04-cortex-code.html';
+  if (e.key === 'ArrowRight') window.location.href = '06-si-tools.html';
+});
+</script>
+</body>
+</html>

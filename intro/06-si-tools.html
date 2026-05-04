@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SI Tools — Snowflake Financial Services HOL</title>
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<nav class="topbar">
+  <div class="topbar-left">
+    <div class="logo-mark">
+      <img src="logo.png" alt="Snowflake">
+    </div>
+    <div class="topbar-title">Snowflake <span>AI</span></div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-tag">Financial Services HOL</div>
+  </div>
+  <div class="topbar-dots">
+    <a href="01-title.html"><span class="dot"></span><span class="dot-label">Welcome</span></a>
+    <a href="02-capabilities.html"><span class="dot"></span><span class="dot-label">Capabilities</span></a>
+    <a href="03-architecture.html"><span class="dot"></span><span class="dot-label">Architecture</span></a>
+    <a href="04-cortex-code.html"><span class="dot"></span><span class="dot-label">Cortex Code</span></a>
+    <a href="05-skills.html"><span class="dot"></span><span class="dot-label">Skills</span></a>
+    <a href="06-si-tools.html"><span class="dot active"></span><span class="dot-label active">SI Tools</span></a>
+  </div>
+</nav>
+
+<!-- ─── SLIDE CONTENT ─── -->
+<div class="slide">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Snowflake Intelligence — Agent Tools Deep Dive</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="tools-grid">
+      <!-- Cortex Analyst Tool -->
+      <div class="tool-card">
+        <div class="tool-card-header">
+          <div class="tool-card-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <div class="tool-card-name">Cortex Analyst</div>
+        </div>
+        <div class="tool-card-desc">
+          The primary tool for answering data questions. When a user asks about structured data (tables, metrics, KPIs),
+          the agent routes the question to Cortex Analyst, which uses the attached <strong>Semantic View</strong> to
+          generate accurate SQL and return results.
+        </div>
+        <div class="tool-card-detail">
+          <strong>How it works:</strong> User question &#10132; Agent selects Cortex Analyst tool &#10132;
+          Analyst reads Semantic View metadata &#10132; Generates SQL &#10132; Executes query &#10132;
+          Returns formatted results to user.<br/><br/>
+          <strong>Requires:</strong> One or more Semantic Views attached to the agent. Each Semantic View
+          defines dimensions (groupable columns), facts (measurable columns), metrics (calculated measures),
+          and time dimensions.
+        </div>
+      </div>
+
+      <!-- Cortex Search Tool -->
+      <div class="tool-card">
+        <div class="tool-card-header">
+          <div class="tool-card-icon green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </div>
+          <div class="tool-card-name">Cortex Search Service</div>
+        </div>
+        <div class="tool-card-desc">
+          For unstructured data — documents, research reports, compliance policies, meeting notes.
+          The agent uses hybrid search (vector embeddings + BM25 keyword matching) to find
+          relevant passages and ground its answers in your organization's knowledge.
+        </div>
+        <div class="tool-card-detail">
+          <strong>How it works:</strong> User question &#10132; Agent selects Cortex Search tool &#10132;
+          Search returns top-K relevant passages &#10132; Agent synthesizes answer grounded in retrieved context.<br/><br/>
+          <strong>Requires:</strong> A Cortex Search Service built on a table with text content. Supports
+          filtering by metadata columns. Index is auto-refreshed as source data changes.
+        </div>
+      </div>
+
+      <!-- Stored Procedures Tool -->
+      <div class="tool-card">
+        <div class="tool-card-header">
+          <div class="tool-card-icon purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div class="tool-card-name">Stored Procedures</div>
+        </div>
+        <div class="tool-card-desc">
+          Action tools that let the agent <em>do things</em> — not just answer questions.
+          The agent can call stored procedures to modify data, trigger workflows, send notifications,
+          or execute business logic based on the conversation context.
+        </div>
+        <div class="tool-card-detail">
+          <strong>How it works:</strong> User request &#10132; Agent determines action is needed &#10132;
+          Extracts parameters from conversation &#10132; Calls stored procedure with arguments &#10132;
+          Returns confirmation or result to user.<br/><br/>
+          <strong>In this lab:</strong> <code>ADJUST_TARGET_WEIGHTS(industry, new_weight)</code> to change
+          portfolio targets, and <code>BUY_SELL_SHARES(ticker, quantity, action)</code> to simulate trades.
+        </div>
+      </div>
+
+      <!-- External MCP Tool -->
+      <div class="tool-card">
+        <div class="tool-card-header">
+          <div class="tool-card-icon teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <div class="tool-card-name">External MCP</div>
+        </div>
+        <div class="tool-card-desc">
+          Connect external services to your agent via the <strong>Model Context Protocol</strong>.
+          MCP servers expose tools, resources, and prompts from third-party APIs — letting your agent
+          reach beyond Snowflake to interact with external systems.
+        </div>
+        <div class="tool-card-detail">
+          <strong>How it works:</strong> Register an MCP server endpoint with the agent &#10132;
+          Agent discovers available tools at runtime &#10132; Routes requests to the MCP server &#10132;
+          Server executes against external API &#10132; Returns results to agent.<br/><br/>
+          <strong>Use cases:</strong> CRM lookups (Salesforce, HubSpot), ticketing systems (Jira, ServiceNow),
+          communication (Slack, email), or any REST API wrapped in an MCP server.
+        </div>
+      </div>
+
+      <!-- Snowflake Functions Tool -->
+      <div class="tool-card">
+        <div class="tool-card-header">
+          <div class="tool-card-icon pink">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 10h-4V6"/><path d="M14 10l4.7-4.7"/><path d="M20 14v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><path d="M8 18v4M16 18v4M4 14h16"/></svg>
+          </div>
+          <div class="tool-card-name">Snowflake Functions</div>
+        </div>
+        <div class="tool-card-desc">
+          Attach <strong>UDFs and UDTFs</strong> (Python, Java, SQL) as agent tools. This lets the agent
+          call custom compute logic — scoring models, transformations, validations, or any deterministic
+          function — directly within a conversation.
+        </div>
+        <div class="tool-card-detail">
+          <strong>How it works:</strong> User request &#10132; Agent selects function tool &#10132;
+          Extracts arguments from conversation &#10132; Calls the Snowflake function &#10132;
+          Returns computed result to user.<br/><br/>
+          <strong>Examples:</strong> Credit risk scoring functions, FX conversion UDFs, compliance validation
+          checks, or ML inference functions registered in the model registry.
+        </div>
+      </div>
+
+      <!-- How Agent Orchestrates -->
+      <div class="tool-card">
+        <div class="tool-card-header">
+          <div class="tool-card-icon orange">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          </div>
+          <div class="tool-card-name">Agent Orchestration</div>
+        </div>
+        <div class="tool-card-desc">
+          The Cortex Agent is the <strong>brain</strong> that decides which tool to use for each user request.
+          It reads the system prompt, evaluates the question, selects the appropriate tool(s),
+          and synthesizes the final response.
+        </div>
+        <div class="tool-card-detail">
+          <strong>Routing logic:</strong><br/>
+          "What's my tech exposure?" &#10132; <strong>Cortex Analyst</strong> (structured query)<br/>
+          "What does our rebalancing policy say?" &#10132; <strong>Cortex Search</strong> (document retrieval)<br/>
+          "Set tech target to 25%" &#10132; <strong>Stored Procedure</strong> (action)<br/>
+          "Score this client's credit risk" &#10132; <strong>Snowflake Function</strong> (compute)<br/>
+          "Create a Jira ticket for this trade" &#10132; <strong>External MCP</strong> (third-party API)<br/>
+          "Analyze my portfolio and recommend changes" &#10132; <strong>Multi-tool</strong> (Analyst + reasoning)
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── BOTTOM NAV ─── -->
+<nav class="slide-nav">
+  <a href="05-skills.html"><span class="nav-arrow">&#8592;</span> Previous</a>
+  <span class="slide-counter">6 / 6</span>
+  <a class="disabled">Next <span class="nav-arrow">&#8594;</span></a>
+</nav>
+
+<div class="key-hint">Use <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> arrow keys to navigate</div>
+
+<script>
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') window.location.href = '05-skills.html';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Capabilities — Snowflake Financial Services HOL</title>
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<nav class="topbar">
+  <div class="topbar-left">
+    <div class="logo-mark">
+      <img src="logo.png" alt="Snowflake">
+    </div>
+    <div class="topbar-title">Snowflake <span>AI</span></div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-tag">Financial Services HOL</div>
+  </div>
+  <div class="topbar-dots">
+    <a href="01-title.html"><span class="dot"></span><span class="dot-label">Welcome</span></a>
+    <a href="02-capabilities.html"><span class="dot active"></span><span class="dot-label active">Capabilities</span></a>
+    <a href="03-architecture.html"><span class="dot"></span><span class="dot-label">Architecture</span></a>
+    <a href="04-cortex-code.html"><span class="dot"></span><span class="dot-label">Cortex Code</span></a>
+    <a href="05-skills.html"><span class="dot"></span><span class="dot-label">Skills</span></a>
+    <a href="06-si-tools.html"><span class="dot"></span><span class="dot-label">SI Tools</span></a>
+  </div>
+</nav>
+
+<!-- ─── SLIDE CONTENT ─── -->
+<div class="slide">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Snowflake AI Capabilities</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="cap-grid">
+      <!-- Cortex LLM Functions -->
+      <div class="cap-card">
+        <div class="cap-icon purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a10 10 0 0110 10 10 10 0 01-10 10A10 10 0 012 12 10 10 0 0112 2z"/><path d="M8 12h8M12 8v8"/></svg>
+        </div>
+        <div class="cap-name">Cortex LLM Functions</div>
+        <div class="cap-desc">
+          SQL-callable AI functions for text analysis directly in your queries.
+          Includes COMPLETE, SUMMARIZE, TRANSLATE, CLASSIFY, EXTRACT, SENTIMENT, and EMBED.
+          Process text at warehouse scale without external API calls.
+        </div>
+        <span class="cap-tag">Foundation Layer</span>
+      </div>
+
+      <!-- Cortex Analyst -->
+      <div class="cap-card featured">
+        <div class="cap-icon blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        </div>
+        <div class="cap-name">Cortex Analyst</div>
+        <div class="cap-desc">
+          Natural language to SQL engine. Users ask questions in plain English; Cortex Analyst
+          generates and executes SQL against your data. Powered by <strong>Semantic Views</strong> that
+          define your data model, metrics, and business definitions.
+        </div>
+        <span class="cap-tag focus">Lab Focus</span>
+      </div>
+
+      <!-- Cortex Search -->
+      <div class="cap-card">
+        <div class="cap-icon green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <div class="cap-name">Cortex Search Services</div>
+        <div class="cap-desc">
+          Hybrid search (vector + keyword) over unstructured and semi-structured data.
+          Index documents, policies, reports, and research. Returns relevant passages
+          that AI agents can use for context-grounded answers.
+        </div>
+        <span class="cap-tag">Retrieval Layer</span>
+      </div>
+
+      <!-- Cortex Fine-Tuning -->
+      <div class="cap-card">
+        <div class="cap-icon orange">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+        </div>
+        <div class="cap-name">Cortex Fine-Tuning</div>
+        <div class="cap-desc">
+          Customize foundation models on your domain-specific data without managing infrastructure.
+          Fine-tune for financial terminology, compliance language, or proprietary classification
+          taxonomies. Output models are usable via COMPLETE().
+        </div>
+        <span class="cap-tag">Customization</span>
+      </div>
+
+      <!-- Snowflake Intelligence -->
+      <div class="cap-card featured">
+        <div class="cap-icon indigo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="cap-name">Snowflake Intelligence</div>
+        <div class="cap-desc">
+          Conversational AI interface for business users. Built on <strong>Cortex Agents</strong>
+          that orchestrate multiple tools — Cortex Analyst (structured data), Cortex Search
+          (unstructured data), and stored procedures (actions). No code required by end users.
+        </div>
+        <span class="cap-tag focus">Lab Focus</span>
+      </div>
+
+      <!-- Cortex Code -->
+      <div class="cap-card featured">
+        <div class="cap-icon pink">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="cap-name">Cortex Code</div>
+        <div class="cap-desc">
+          AI-powered development assistant for building on Snowflake. Generates SQL, Snowpark Python,
+          semantic views, agents, and more through natural language. Available as a <strong>CLI</strong>
+          and in <strong>Snowsight</strong>. Supports reusable <strong>Skills</strong> for team workflows.
+        </div>
+        <span class="cap-tag focus">Lab Focus</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── BOTTOM NAV ─── -->
+<nav class="slide-nav">
+  <a href="01-title.html"><span class="nav-arrow">&#8592;</span> Previous</a>
+  <span class="slide-counter">2 / 6</span>
+  <a href="03-architecture.html">Next <span class="nav-arrow">&#8594;</span></a>
+</nav>
+
+<div class="key-hint">Use <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> arrow keys to navigate</div>
+
+<script>
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')  window.location.href = '01-title.html';
+  if (e.key === 'ArrowRight') window.location.href = '03-architecture.html';
+});
+</script>
+</body>
+</html>

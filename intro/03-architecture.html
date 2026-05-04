@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture — Snowflake Financial Services HOL</title>
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<nav class="topbar">
+  <div class="topbar-left">
+    <div class="logo-mark">
+      <img src="logo.png" alt="Snowflake">
+    </div>
+    <div class="topbar-title">Snowflake <span>AI</span></div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-tag">Financial Services HOL</div>
+  </div>
+  <div class="topbar-dots">
+    <a href="01-title.html"><span class="dot"></span><span class="dot-label">Welcome</span></a>
+    <a href="02-capabilities.html"><span class="dot"></span><span class="dot-label">Capabilities</span></a>
+    <a href="03-architecture.html"><span class="dot active"></span><span class="dot-label active">Architecture</span></a>
+    <a href="04-cortex-code.html"><span class="dot"></span><span class="dot-label">Cortex Code</span></a>
+    <a href="05-skills.html"><span class="dot"></span><span class="dot-label">Skills</span></a>
+    <a href="06-si-tools.html"><span class="dot"></span><span class="dot-label">SI Tools</span></a>
+  </div>
+</nav>
+
+<!-- ─── SLIDE CONTENT ─── -->
+<div class="slide">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">How They Work Together</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="diagram-container">
+      <div class="diagram-title">End-to-End AI Architecture: Data to Decisions</div>
+      <div class="diagram-flow">
+        <div class="diagram-group outer">
+          <div class="diagram-group-label">Snowflake AI Platform</div>
+          <div class="diagram-group-nodes">
+            <div class="diagram-node">
+              <div class="diagram-node-icon orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="diagram-node-label">Your Data</div>
+              <div class="diagram-node-sub">Tables, views, stages, documents</div>
+            </div>
+            <div class="diagram-arrow">
+              <div class="diagram-arrow-line"></div>
+              <div class="diagram-arrow-label">qualifies</div>
+            </div>
+            <div class="diagram-group">
+              <div class="diagram-group-label">Cortex Tools</div>
+              <div class="diagram-group-nodes">
+                <div class="diagram-node">
+                  <div class="diagram-node-icon green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                  </div>
+                  <div class="diagram-node-label">Cortex Search</div>
+                  <div class="diagram-node-sub">Vector + keyword hybrid search</div>
+                </div>
+                <div class="diagram-node">
+                  <div class="diagram-node-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                  </div>
+                  <div class="diagram-node-label">Cortex Analyst</div>
+                  <div class="diagram-node-sub">NL-to-SQL via semantic views</div>
+                </div>
+              </div>
+            </div>
+            <div class="diagram-arrow">
+              <div class="diagram-arrow-line"></div>
+              <div class="diagram-arrow-label">powers</div>
+            </div>
+            <div class="diagram-node">
+              <div class="diagram-node-icon indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              </div>
+              <div class="diagram-node-label">Intelligence</div>
+              <div class="diagram-node-sub">Agent orchestration for end users</div>
+            </div>
+          </div>
+        </div>
+        <div class="diagram-arrow">
+          <div class="diagram-arrow-line"></div>
+          <div class="diagram-arrow-label">built by</div>
+        </div>
+        <div class="diagram-node">
+          <div class="diagram-node-icon purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="diagram-node-label">Cortex Code</div>
+          <div class="diagram-node-sub">Developer builds everything</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relationship-box">
+      <div class="rel-section">
+        <div class="rel-heading">Developer (You)</div>
+        <div class="rel-sub">Uses <span class="highlight">Cortex Code</span> (CLI or Snowsight) to build:</div>
+        <ol class="rel-list">
+          <li><span class="highlight">Tables &amp; Data</span>
+            <ul><li>Loaded via yfinance stored procedures</li></ul>
+          </li>
+          <li><span class="highlight">Semantic Views</span>
+            <ul><li>Define metrics, dimensions, and business logic</li>
+            <li>Consumed by <span class="highlight">Cortex Analyst</span> (NL-to-SQL engine)</li></ul>
+          </li>
+          <li><span class="highlight">Stored Procedures</span>
+            <ul><li>Actions like ADJUST_TARGET_WEIGHTS, BUY_SELL_SHARES</li></ul>
+          </li>
+          <li><span class="highlight">Cortex Agent</span>
+            <ul><li>Orchestrates Analyst + Procedures as "tools"</li>
+            <li>Registered in <span class="highlight">Snowflake Intelligence</span></li></ul>
+          </li>
+          <li><span class="highlight">Cortex Search</span> <span class="rel-optional">(optional)</span>
+            <ul><li>Index research docs, compliance policies</li>
+            <li>Also available as a tool in the agent</li></ul>
+          </li>
+        </ol>
+      </div>
+      <div class="rel-divider"></div>
+      <div class="rel-section">
+        <div class="rel-heading">Business User (Portfolio Manager)</div>
+        <ol class="rel-list">
+          <li>Opens <span class="highlight">Snowflake Intelligence</span></li>
+          <li>Asks: "How has my portfolio drifted from targets?"
+            <ul><li>Agent routes to Cortex Analyst &rarr; generates SQL &rarr; returns answer</li></ul>
+          </li>
+          <li>Asks: "Rebalance my tech sector exposure to 25%"
+            <ul><li>Agent routes to stored procedure &rarr; executes action &rarr; confirms</li></ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── BOTTOM NAV ─── -->
+<nav class="slide-nav">
+  <a href="02-capabilities.html"><span class="nav-arrow">&#8592;</span> Previous</a>
+  <span class="slide-counter">3 / 6</span>
+  <a href="04-cortex-code.html">Next <span class="nav-arrow">&#8594;</span></a>
+</nav>
+
+<div class="key-hint">Use <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> arrow keys to navigate</div>
+
+<script>
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')  window.location.href = '02-capabilities.html';
+  if (e.key === 'ArrowRight') window.location.href = '04-cortex-code.html';
+});
+</script>
+</body>
+</html>

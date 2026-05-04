@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cortex Code — Snowflake Financial Services HOL</title>
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- ─── TOP BAR ─── -->
+<nav class="topbar">
+  <div class="topbar-left">
+    <div class="logo-mark">
+      <img src="logo.png" alt="Snowflake">
+    </div>
+    <div class="topbar-title">Snowflake <span>AI</span></div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-tag">Financial Services HOL</div>
+  </div>
+  <div class="topbar-dots">
+    <a href="01-title.html"><span class="dot"></span><span class="dot-label">Welcome</span></a>
+    <a href="02-capabilities.html"><span class="dot"></span><span class="dot-label">Capabilities</span></a>
+    <a href="03-architecture.html"><span class="dot"></span><span class="dot-label">Architecture</span></a>
+    <a href="04-cortex-code.html"><span class="dot active"></span><span class="dot-label active">Cortex Code</span></a>
+    <a href="05-skills.html"><span class="dot"></span><span class="dot-label">Skills</span></a>
+    <a href="06-si-tools.html"><span class="dot"></span><span class="dot-label">SI Tools</span></a>
+  </div>
+</nav>
+
+<!-- ─── SLIDE CONTENT ─── -->
+<div class="slide">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Cortex Code — CLI vs Snowsight</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="compare-section">
+      <div class="compare-header">
+        <h2>Cortex Code: Two Interfaces, One AI</h2>
+        <p>Cortex Code is available as a command-line tool and within Snowsight. Both are backed by the same AI, but differ in workflow and capabilities.</p>
+      </div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>CLI (Terminal)</th>
+            <th>Snowsight (Browser)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Access</td>
+            <td>Install via <code>pip install cortex-code</code>, run <code>cortex</code> in terminal</td>
+            <td>Built into Snowsight — no installation needed</td>
+          </tr>
+          <tr>
+            <td>Skills Support</td>
+            <td><span class="check">Full support</span> — bundled, global, and project-local skills</td>
+            <td>Limited — bundled skills only</td>
+          </tr>
+          <tr>
+            <td>File System Access</td>
+            <td><span class="check">Full access</span> — read/write local files, run bash commands</td>
+            <td>No local file system access</td>
+          </tr>
+          <tr>
+            <td>Git Integration</td>
+            <td><span class="check">Full git support</span> — commits, diffs, branch management</td>
+            <td><span class="dash">---</span></td>
+          </tr>
+          <tr>
+            <td>Multi-Agent / Teams</td>
+            <td><span class="check">Supported</span> — spawn background agents for parallel work</td>
+            <td><span class="dash">---</span></td>
+          </tr>
+          <tr>
+            <td>SQL Execution</td>
+            <td><span class="check">Direct execution</span> against connected Snowflake account</td>
+            <td><span class="check">Direct execution</span> in worksheet context</td>
+          </tr>
+          <tr>
+            <td>Snowflake Object Management</td>
+            <td>Full DDL/DML via SQL execution + bash tools</td>
+            <td>Full DDL/DML via SQL execution</td>
+          </tr>
+          <tr>
+            <td>Session Management</td>
+            <td>Resume, fork, rewind sessions; persistent history</td>
+            <td>Conversation per worksheet session</td>
+          </tr>
+          <tr>
+            <td>Best For</td>
+            <td>Development workflows, automation, skill creation, CI/CD integration</td>
+            <td>Quick queries, ad-hoc exploration, Snowflake-native users</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ─── BOTTOM NAV ─── -->
+<nav class="slide-nav">
+  <a href="03-architecture.html"><span class="nav-arrow">&#8592;</span> Previous</a>
+  <span class="slide-counter">4 / 6</span>
+  <a href="05-skills.html">Next <span class="nav-arrow">&#8594;</span></a>
+</nav>
+
+<div class="key-hint">Use <kbd>&#8592;</kbd> <kbd>&#8594;</kbd> arrow keys to navigate</div>
+
+<script>
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft')  window.location.href = '03-architecture.html';
+  if (e.key === 'ArrowRight') window.location.href = '05-skills.html';
+});
+</script>
+</body>
+</html>
